@@ -21,9 +21,9 @@
         <ul>
           <li><a href="rutina.html">Tu espacio</a></li>
           <li><a href="gimnasios.html">Gimnasios</a></li>
-          <li><a href="#">Plan Black</a></li>
-          <li><a href="#">Nuestro equipo Smart</a></li>
-          <li><a href="#">Promociones</a></li>
+          <li><a href="planes.html">Plan Black</a></li>
+          <li><a href="equipo.html">Nuestro equipo Smart</a></li>
+          <li><a href="promociones.html">Promociones</a></li>
           <li><a class="btn-nav" href="registro.html" aria-current="page">¡Inscríbete ya!</a></li>
         </ul>
       </nav>
@@ -36,25 +36,69 @@
         <h1 id="titulo-registro">Regístrate con tu correo</h1>
       </div>
 
-      <form id="form-registro" class="formulario" novalidate>
+      <div class="pestanas" role="tablist" aria-label="Acceso a tu cuenta">
+        <button type="button" role="tab" id="tab-registro" data-modo="registro" aria-controls="form-registro" aria-selected="true">Registrarme</button>
+        <button type="button" role="tab" id="tab-login" data-modo="login" aria-controls="form-login" aria-selected="false">Iniciar sesión</button>
+      </div>
+
+      <p class="mensaje-estado" id="aviso-acceso" role="status"></p>
+
+      <!-- Pestaña 1: Registro -->
+      <form id="form-registro" class="formulario" role="tabpanel" aria-labelledby="tab-registro" novalidate>
         <div class="campo">
           <label for="correo">Indique su correo</label>
-          <input type="email" id="correo" name="correo" autocomplete="email" required aria-describedby="error-correo" placeholder="nombre@dominio.com">
+          <input type="email" id="correo" name="correo" autocomplete="email" required aria-describedby="error-correo" placeholder="nombre@gmail.com">
           <p class="error" id="error-correo" role="alert"></p>
         </div>
 
         <div class="campo">
           <label for="password">Su contraseña</label>
-          <input type="password" id="password" name="password" autocomplete="new-password" required aria-describedby="error-password" placeholder="Mínimo 8 caracteres, letras y números">
+          <div class="input-password">
+            <input type="password" id="password" name="password" autocomplete="new-password" required aria-describedby="error-password" placeholder="Mínimo 8 caracteres, letras y números">
+            <button type="button" class="ver-password" aria-controls="password" aria-pressed="false">Mostrar</button>
+          </div>
           <p class="error" id="error-password" role="alert"></p>
         </div>
 
-        <div class="acciones-form">
-          <button type="button" class="btn btn-rojo" id="btn-olvido">¿Olvidaste tu contraseña?</button>
+        <div class="campo">
+          <label for="confirmar">Confirme su contraseña</label>
+          <div class="input-password">
+            <input type="password" id="confirmar" name="confirmar" autocomplete="new-password" required aria-describedby="error-confirmar" placeholder="Repite tu contraseña">
+            <button type="button" class="ver-password" aria-controls="confirmar" aria-pressed="false">Mostrar</button>
+          </div>
+          <p class="error" id="error-confirmar" role="alert"></p>
+        </div>
+
+        <div class="acciones-form acciones-derecha">
           <button type="submit" class="btn">Registrarme</button>
         </div>
 
         <p class="mensaje-estado" id="estado-registro" role="status"></p>
+      </form>
+
+      <!-- Pestaña 2: Iniciar sesión -->
+      <form id="form-login" class="formulario" role="tabpanel" aria-labelledby="tab-login" novalidate hidden>
+        <div class="campo">
+          <label for="login-correo">Su correo</label>
+          <input type="email" id="login-correo" name="correo" autocomplete="email" required aria-describedby="error-login-correo" placeholder="nombre@gmail.com">
+          <p class="error" id="error-login-correo" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="login-password">Su contraseña</label>
+          <div class="input-password">
+            <input type="password" id="login-password" name="password" autocomplete="current-password" required aria-describedby="error-login-password">
+            <button type="button" class="ver-password" aria-controls="login-password" aria-pressed="false">Mostrar</button>
+          </div>
+          <p class="error" id="error-login-password" role="alert"></p>
+        </div>
+
+        <div class="acciones-form">
+          <button type="button" class="btn btn-rojo" id="btn-olvido">¿Olvidaste tu contraseña?</button>
+          <button type="submit" class="btn">Iniciar sesión</button>
+        </div>
+
+        <p class="mensaje-estado" id="estado-login" role="status"></p>
       </form>
     </section>
   </main>
@@ -67,6 +111,8 @@
       <ul>
         <li><a href="gimnasios.html">Gimnasios</a></li>
         <li><a href="rutina.html">Tu espacio</a></li>
+        <li><a href="planes.html">Planes</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
         <li><a href="registro.html">Inscríbete</a></li>
       </ul>
       <p>&copy; <span id="anio">2026</span> SmartFit. Proyecto académico.</p>

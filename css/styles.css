@@ -91,9 +91,10 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1rem 0 0;
+  /* Ancho completo: así el logo queda siempre pegado a la esquina superior izquierda,
+     también en monitores grandes (antes había un max-width de 1280px centrado) */
+  width: 100%;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 0 0;
   min-height: 72px;
 }
 
@@ -174,6 +175,26 @@ h3 {
 
 .nav-principal a.btn-nav:hover {
   background: var(--amarillo);
+}
+
+/* Con sesión iniciada: saludo + botón "Cerrar sesión" */
+.nav-usuario {
+  font-size: 0.85rem;
+}
+
+.nav-principal .btn-salir {
+  background: var(--negro);
+  color: var(--blanco);
+  border: 0;
+  border-radius: 3px;
+  padding: 0.7rem 1.2rem;
+  font: 700 0.85rem var(--fuente-texto);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nav-principal .btn-salir:hover {
+  background: var(--rojo);
 }
 
 /* ---------- Contenedores ---------- */
@@ -385,6 +406,90 @@ select:focus-visible {
 
 .mensaje-estado.visible {
   display: block;
+}
+
+.mensaje-estado.es-error {
+  background: rgba(179, 38, 30, 0.2);
+  border-color: #ff8a80;
+}
+
+.mensaje-estado a,
+.link-boton {
+  color: var(--amarillo);
+  font-weight: 700;
+}
+
+.link-boton {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#aviso-acceso {
+  margin-bottom: 1.4rem;
+}
+
+/* Pestañas Registrarme / Iniciar sesión */
+.pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1.6rem;
+  border-bottom: 3px solid var(--gris-medio);
+}
+
+.pestanas [role="tab"] {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  color: #b9b9b9;
+  padding: 0.9rem 1rem;
+  font: 700 1rem var(--fuente-texto);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pestanas [role="tab"]:hover {
+  color: var(--blanco);
+}
+
+.pestanas [role="tab"][aria-selected="true"] {
+  color: var(--amarillo);
+  border-bottom-color: var(--naranja);
+}
+
+/* Contraseña con botón Mostrar / Ocultar */
+.input-password {
+  position: relative;
+}
+
+.input-password input {
+  padding-right: 6.5rem;
+}
+
+.ver-password {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--negro);
+  color: var(--blanco);
+  border: 0;
+  border-radius: 3px;
+  padding: 0.45rem 0.8rem;
+  font: 600 0.8rem var(--fuente-texto);
+  cursor: pointer;
+}
+
+.ver-password:hover {
+  background: var(--gris-medio);
+}
+
+.acciones-derecha {
+  justify-content: flex-end;
 }
 
 .acciones-form {
@@ -836,6 +941,212 @@ dialog::backdrop {
 dialog h2 {
   font-family: var(--fuente-texto);
   font-size: 1.4rem;
+}
+
+/* ---------- Planes ---------- */
+.grid-planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.plan {
+  background: var(--gris-oscuro);
+  border: 2px solid var(--gris-medio);
+  border-radius: var(--radio);
+  padding: 2rem 1.6rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.plan h2 {
+  font-family: var(--fuente-texto);
+  margin: 0;
+}
+
+.plan .btn {
+  margin-top: auto;
+}
+
+.plan-destacado {
+  background: var(--negro);
+  border-color: var(--amarillo);
+  box-shadow: 0 0 0 1px var(--amarillo), var(--sombra);
+}
+
+.plan-elegido {
+  border-color: var(--verde);
+}
+
+.plan-cinta {
+  position: absolute;
+  top: -0.9rem;
+  right: 1.2rem;
+  background: var(--amarillo);
+  color: var(--negro);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+
+.plan-precio {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--amarillo);
+  margin: 0;
+}
+
+.plan-precio small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b9b9b9;
+}
+
+.tabla-planes {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanco);
+  color: var(--negro);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.tabla-planes th,
+.tabla-planes td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e3e3e3;
+  text-align: center;
+}
+
+.tabla-planes thead th {
+  background: var(--amarillo);
+  font-size: 1rem;
+}
+
+.tabla-planes tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabla-planes .si {
+  color: var(--verde);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.tabla-planes .no {
+  color: #bbb;
+  font-size: 1.1rem;
+}
+
+.nota-pequena {
+  font-size: 0.8rem;
+  color: #8a8a8a;
+  margin-top: 1rem;
+}
+
+/* ---------- Equipo ---------- */
+.entrenador {
+  text-align: center;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  margin: 1.5rem auto 0;
+  border-radius: 50%;
+  background: var(--negro);
+  color: var(--amarillo);
+  border: 4px solid var(--naranja);
+  display: grid;
+  place-items: center;
+  font: 900 2rem var(--fuente-texto);
+}
+
+.entrenador .especialidad {
+  color: var(--rojo);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.entrenador blockquote {
+  margin: 0.4rem 0 0;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* ---------- Promociones ---------- */
+.promo .card-cuerpo {
+  padding: 1.4rem;
+  gap: 0.7rem;
+}
+
+.promo h3 {
+  font-size: 1.3rem;
+}
+
+.promo-plazo {
+  align-self: flex-start;
+  background: #ecf8f1;
+  color: #1c6b4a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.promo-plazo.urgente {
+  background: #fde8e7;
+  color: var(--rojo);
+}
+
+.promo-fecha {
+  font-size: 0.8rem;
+}
+
+.promo-codigo {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border: 2px dashed var(--naranja);
+  border-radius: 4px;
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+}
+
+.promo-codigo code {
+  font: 800 1rem ui-monospace, Consolas, monospace;
+  letter-spacing: 1px;
+}
+
+.btn-chico {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  background: #ccc;
+  color: #777;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.promo-vencida {
+  opacity: 0.55;
+}
+
+.promo-vencida .promo-plazo {
+  background: #eee;
+  color: #666;
 }
 
 /* ---------- Footer ---------- */

@@ -163,5 +163,56 @@ const EQUIPOS = {
   corporal: "Peso corporal"
 };
 
-window.DATA = { GIMNASIOS, MUSCULOS, ESPACIOS, EJERCICIOS, EQUIPOS, PROMO };
+/* ---------- Planes (planes.html) ---------- */
+const PLANES = [
+  { id: "smart", nombre: "Plan Smart", precio: "S/ 89.90", periodo: "al mes",
+    resumen: "Entrena en tu sede favorita con todo lo esencial." },
+  { id: "black", nombre: "Plan Black", precio: "S/ 129.90", periodo: "al mes", destacado: true,
+    resumen: "Acceso total a todas las sedes y beneficios exclusivos." }
+];
+
+/* Tabla comparativa: true = incluido, false = no incluido */
+const BENEFICIOS = [
+  { texto: "Acceso ilimitado a tu sede", smart: true, black: true },
+  { texto: "Área de pesas y máquinas", smart: true, black: true },
+  { texto: "Rutinas en Tu espacio", smart: true, black: true },
+  { texto: "Clases grupales", smart: true, black: true },
+  { texto: "Acceso a todas las sedes del país", smart: false, black: true },
+  { texto: "Lleva un invitado 5 veces al mes", smart: false, black: true },
+  { texto: "Sillones de masaje", smart: false, black: true },
+  { texto: "Sin costo de matrícula", smart: false, black: true }
+];
+
+/* ---------- Equipo de entrenadores (equipo.html) ---------- */
+const ENTRENADORES = [
+  { id: "carla", nombre: "Carla Huamán", especialidad: "Fuerza", sede: "Real Plaza Puruchuco",
+    experiencia: 8, frase: "La constancia le gana al talento." },
+  { id: "diego", nombre: "Diego Rojas", especialidad: "Funcional", sede: "Parque La Molina",
+    experiencia: 6, frase: "Entrena para la vida, no solo para el espejo." },
+  { id: "lucia", nombre: "Lucía Paredes", especialidad: "Tren inferior", sede: "La Fontana",
+    experiencia: 5, frase: "Piernas fuertes, mente fuerte." },
+  { id: "martin", nombre: "Martín Quispe", especialidad: "Principiantes", sede: "Real Plaza Huancayo",
+    experiencia: 4, frase: "Todos empezamos desde cero." },
+  { id: "valeria", nombre: "Valeria Soto", especialidad: "Movilidad", sede: "Qhatu Plaza Santa Clara",
+    experiencia: 7, frase: "Moverte bien es el primer paso para moverte más." },
+  { id: "renzo", nombre: "Renzo Vargas", especialidad: "Fuerza", sede: "Mall Plaza Huancayo",
+    experiencia: 9, frase: "Cada repetición cuenta." }
+];
+
+/* ---------- Promociones (promociones.html) ----------
+   "vence" en formato AAAA-MM-DD; la página calcula sola si está vigente */
+const PROMOCIONES = [
+  { id: "black0", titulo: "Matrícula a S/ 0", detalle: "Inscríbete en el Plan Black y no pagas matrícula.",
+    codigo: "BLACK0", vence: "2026-10-31" },
+  { id: "smart50", titulo: "Primer mes al 50%", detalle: "Tu primer mes del Plan Smart a mitad de precio.",
+    codigo: "SMART50", vence: "2026-11-15" },
+  { id: "cyber", titulo: "Cyber Smart 3x2", detalle: "Paga 2 meses y entrena 3, en cualquier plan.",
+    codigo: "CYBER3X2", vence: "2026-11-30" },
+  { id: "amigo", titulo: "Trae a un amigo", detalle: "Si tu amigo se inscribe, ambos reciben 15 días gratis.",
+    codigo: "AMIGO15", vence: "2026-12-31" },
+  { id: "sept", titulo: "Septiembre Fit", detalle: "20% de descuento en el Plan Black durante septiembre.",
+    codigo: "SEPT20", vence: "2026-09-30" }
+];
+
+window.DATA = { GIMNASIOS, MUSCULOS, ESPACIOS, EJERCICIOS, EQUIPOS, PROMO, PLANES, BENEFICIOS, ENTRENADORES, PROMOCIONES };
 })();
